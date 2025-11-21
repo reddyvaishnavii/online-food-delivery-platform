@@ -7,7 +7,7 @@ const router = express.Router();
 // Create feedback
 router.post('/', async (req, res) => {
   try {
-    const { orderId, userId, restaurantId, rating, foodQuality, deliverySpeed} = req.body;
+    const { orderId, userId, restaurantId, rating, foodQuality, deliverySpeed, comment} = req.body;
     
     // Check if feedback already exists for this order
     const existingFeedback = await Feedback.findOne({ order: orderId });
@@ -21,7 +21,8 @@ router.post('/', async (req, res) => {
       restaurant: restaurantId,
       rating,
       foodQuality,
-      deliverySpeed
+      deliverySpeed,
+      comment
     });
     
     res.status(201).json(feedback);
