@@ -3,7 +3,6 @@ const Restaurant = require('../models/Restaurant');
 
 const router = express.Router();
 
-// ⚠️ IMPORTANT: Search route MUST come before /:id route
 // Search restaurants and dishes
 router.get('/search/:query', async (req, res) => {
   try {
