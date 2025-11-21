@@ -124,6 +124,18 @@
     resize: vertical;
     transition: all 0.3s ease;
   }
+
+  .comment-section textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .char-count {
+    text-align: right;
+    color: #a0aec0;
+    font-size: 0.9rem;
+  }
   
   .submit-button {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
