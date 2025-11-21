@@ -103,6 +103,28 @@
     text-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
   }
   
+  .comment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .comment-section label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+  }
+  
+  .comment-section textarea {
+    padding: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.3s ease;
+  }
+  
   .submit-button {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
