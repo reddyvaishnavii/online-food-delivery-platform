@@ -13,7 +13,7 @@ function Feedback() {
     rating: '',
     foodQuality: '',
     deliverySpeed: '',
-    
+    comment: ''
   });
 
   const [submitting, setSubmitting] = useState(false);
@@ -51,7 +51,8 @@ function Feedback() {
           restaurantId: order.restaurant?._id || order.restaurant,
           rating: Number(formData.rating),
           foodQuality: Number(formData.foodQuality),
-          deliverySpeed: Number(formData.deliverySpeed)
+          deliverySpeed: Number(formData.deliverySpeed),
+          comment: formData.comment
         })
       });
 
@@ -142,7 +143,20 @@ function Feedback() {
                 </select>
               </div>
 
-              
+              <div className="comment-section">
+                <label htmlFor="comment">Additional Comments</label>
+                <textarea
+                  id="comment"
+                  name="comment"
+                  value={formData.comment}
+                  onChange={handleChange}
+                  placeholder="Tell us more about your experience..."
+                  maxLength={500}
+                  rows={5}
+                />
+                <span className="char-count">{formData.comment.length}/500</span>
+              </div>
+
               <button
                 type="submit"
                 className="submit-button"
