@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
+import { useRestaurant } from '../context/RestaurantContext';
 import './Navbar.css';
 
-const UserNavbar = () => {
-  const { isLoggedIn, user, logout } = useAuth();
-  const { getCartCount } = useCart();
+const RestaurantNavbar = () => {
+  const { restaurant, logout } = useRestaurant();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -15,49 +13,43 @@ const UserNavbar = () => {
   };
 
   return (
-    <nav className="navbar user-navbar">
+    <nav className="navbar restaurant-navbar">
       <div className="nav-container">
-        <Link to="/home" className="nav-logo">
-          🍕 FoodDeliver
+        <Link to="/restaurant/dashboard" className="nav-logo restaurant-logo">
+          🍳 Restaurant Portal
         </Link>
         
         <ul className="nav-menu">
           <li className="nav-item">
-            <Link to="/home" className="nav-link">
-              <span className="nav-icon">🏠</span>
-              Home
+            <Link to="/restaurant/dashboard" className="nav-link">
+              <span className="nav-icon">📊</span>
+              Dashboard
             </Link>
           </li>
           <li className="nav-item">
-            <Link to="/restaurants" className="nav-link">
-              <span className="nav-icon">🍽️</span>
-              Restaurants
+            <Link to="/restaurant/menu" className="nav-link">
+              <span className="nav-icon">📋</span>
+              Menu
             </Link>
           </li>
-          
-
           <li className="nav-item">
-            <Link to="/cart" className="nav-link cart-link">
-              <span className="nav-icon">🛒</span>
-              Cart
-              {getCartCount() > 0 && (
-                <span className="cart-badge">{getCartCount()}</span>
-              )}
+            <Link to="/restaurant/orders" className="nav-link">
+              <span className="nav-icon">📦</span>
+              Orders
             </Link>
           </li>
-          {isLoggedIn ? (
+          <li className="nav-item">
+            <Link to="/restaurant/profile" className="nav-link">
+              <span className="nav-icon">⚙️</span>
+              Profile
+            </Link>
+          </li>
+          {restaurant && (
             <>
               <li className="nav-item">
-                <Link to="/orders" className="nav-link">
-                  <span className="nav-icon">📦</span>
-                  My Orders
-                </Link>
-              </li>
-              <Link to="/help" className="nav-link">Help & Support</Link>
-              <li className="nav-item">
-                <span className="nav-link user-name">
-                  <span className="nav-icon">👤</span>
-                  {user?.name}
+                <span className="nav-link restaurant-name">
+                  <span className="nav-icon">🏪</span>
+                  {restaurant.name}
                 </span>
               </li>
               <li className="nav-item">
@@ -67,15 +59,6 @@ const UserNavbar = () => {
                 </button>
               </li>
             </>
-          ) : (
-            <>
-              <li className="nav-item">
-                <Link to="/login" className="nav-link">Login</Link>
-              </li>
-              <li className="nav-item">
-                <Link to="/signup" className="nav-btn">Sign Up</Link>
-              </li>
-            </>
           )}
         </ul>
       </div>
@@ -83,4 +66,4 @@ const UserNavbar = () => {
   );
 };
 
-export default UserNavbar;
+export default RestaurantNavbar;
