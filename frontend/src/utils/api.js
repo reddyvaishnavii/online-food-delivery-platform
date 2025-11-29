@@ -23,21 +23,6 @@ api.interceptors.request.use((req) => {
   return req;
 });
 
-// ================================
-// 🔐 Auth API
-// ================================
-export const authAPI = {
-  // User registration & login
-  userRegister: async (userData) => (await api.post('/auth/user/register', userData)).data,
-  userLogin: async (credentials) => (await api.post('/auth/user/login', credentials)).data,
-
-  // Restaurant registration & login
-  restaurantRegister: async (restaurantData) =>
-    (await api.post('/auth/restaurant/register', restaurantData)).data,
-
-  restaurantLogin: async (credentials) =>
-    (await api.post('/auth/restaurant/login', credentials)).data,
-};
 
 // ================================
 // 🍽️ Restaurant API
@@ -67,32 +52,4 @@ export const restaurantAPI = {
 };
 
 
-// ================================
-// 🛒 Order API
-// ================================
-export const orderAPI = {
-  create: async (orderData) => (await api.post('/orders', orderData)).data,
 
-  getUserOrders: async (userId) => (await api.get(`/orders/user/${userId}`)).data,
-
-  getRestaurantOrders: async (restaurantId) =>
-    (await api.get(`/orders/restaurant/${restaurantId}`)).data,
-
-  updateStatus: async (orderId, status) =>
-    (await api.patch(`/orders/${orderId}/status`, { status })).data,
-};
-
-// ================================
-// 📞 Support API (if using help page)
-// ================================
-export const supportAPI = {
-  sendMessage: async (formData) => (await api.post('/support', formData)).data,
-};
-
-export default {
-  api,
-  authAPI,
-  restaurantAPI,
-  orderAPI,
-  supportAPI,
-};
