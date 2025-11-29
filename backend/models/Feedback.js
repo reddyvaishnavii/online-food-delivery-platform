@@ -31,10 +31,6 @@ const feedbackSchema = new mongoose.Schema({
     type: Number,
     min: 1,
     max: 5
-  },
-  comment: {
-    type: String,
-    maxlength: 500
   }
 }, {
   timestamps: true
